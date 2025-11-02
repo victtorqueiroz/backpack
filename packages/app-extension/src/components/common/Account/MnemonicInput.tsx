@@ -288,11 +288,15 @@ export function MnemonicInputFields({
   if (!rootClass) {
     rootClass = classes.mnemonicInputRoot;
   }
+
+  // 24 palavras -> 4 colunas (xs=3). Caso contrário, mantém 3 colunas (xs=4).
+  const gridXs = mnemonicWords.length === 24 ? 3 : 4;
+
   return (
     <Grid container rowSpacing={0} columnSpacing={1.00005} style={style}>
       {Array.from(Array(mnemonicWords.length).keys()).map((i) => {
         return (
-          <Grid item xs={4} key={i}>
+          <Grid item xs={gridXs} key={i}>
             <TextField
               autoComplete="off"
               className={rootClass}
@@ -316,8 +320,9 @@ export function MnemonicInputFields({
               InputProps={{
                 type: undefined,
                 id: undefined,
+                // índice com ponto antes da palavra (ex.: "1.")
                 startAdornment: (
-                  <InputAdornment position="start">{i + 1}</InputAdornment>
+                  <InputAdornment position="start">{`${i + 1}.`}</InputAdornment>
                 ),
                 readOnly: onChange === undefined,
               }}
